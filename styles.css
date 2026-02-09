@@ -1,0 +1,182 @@
+/* ===== CHOCOLATE DAY - Full Chocolaty Theme (High Contrast) ===== */
+:root {
+  --choco-dark: #2a1810;
+  --choco-mid: #3d2314;
+  --choco-milk: #4a2c18;
+  --choco-light: #5c3820;
+  --choco-cream: #d2691e;
+  --choco-gold: #cd853f;
+  --choco-white: #f5deb3;
+  --choco-caramel: #c4844a;
+  --cream: #fff8dc;
+  --text-on-dark: #fffbf0;
+  --text-on-dark-soft: #f5ebdc;
+  --text-dark: #1a0f08;
+  --shadow-choco: rgba(26, 15, 8, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text-dark);
+  position: relative;
+}
+
+/* ===== CHOCOLATE BACKGROUND (LOTS OF CHOCOLATE IMAGES) ===== */
+.choco-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(31, 18, 9, 0.92),
+      rgba(42, 24, 16, 0.9),
+      rgba(61, 35, 20, 0.92)
+    ),
+    url("https://images.unsplash.com/photo-1541783245831-57d6fb0926d3"),
+    url("https://images.unsplash.com/photo-1606313564200-e75d5e30476c"),
+    url("https://images.unsplash.com/photo-1610450949065-1f2841536c88"),
+    url("https://images.unsplash.com/photo-1589712235274-8a62f5d2f5c6");
+
+  background-size:
+    cover,
+    280px 280px,
+    240px 240px,
+    200px 200px,
+    180px 180px;
+
+  background-repeat:
+    no-repeat,
+    repeat,
+    repeat,
+    repeat,
+    repeat;
+
+  background-position:
+    center,
+    0 0,
+    150px 200px,
+    350px 100px,
+    80px 420px;
+
+  animation: chocoImageFlow 30s linear infinite;
+}
+
+@keyframes chocoImageFlow {
+  from {
+    background-position:
+      center,
+      0 0,
+      150px 200px,
+      350px 100px,
+      80px 420px;
+  }
+  to {
+    background-position:
+      center,
+      900px 900px,
+      1100px 1300px,
+      1300px 900px,
+      800px 1600px;
+  }
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Floating hearts */
+.heart-float {
+  position: fixed;
+  font-size: 1.5rem;
+  opacity: 0.6;
+  animation: floatHeart 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart-float:nth-child(1) { left: 10%; top: 20%; }
+.heart-float:nth-child(2) { right: 15%; top: 40%; animation-delay: -2s; }
+.heart-float:nth-child(3) { left: 20%; bottom: 30%; animation-delay: -4s; }
+
+@keyframes floatHeart {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-on-dark);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 2px 8px var(--shadow-choco);
+}
+
+.choco-text {
+  background: linear-gradient(90deg, #f5e6c8, #e8c9a0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: var(--text-on-dark);
+  font-size: 1.2rem;
+}
+
+/* ===== MESSAGE CARD ===== */
+.message-card {
+  margin: 2rem 0;
+}
+
+.card-inner {
+  background: linear-gradient(145deg, rgba(245, 222, 179, 0.95), rgba(205, 133, 63, 0.2));
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px var(--shadow-choco);
+  border: 3px solid var(--choco-mid);
+}
+
+.message {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-on-dark);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .container {
+    padding: 1.5rem 1rem;
+  }
+}
